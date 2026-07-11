@@ -1,0 +1,70 @@
+# Target Summary
+
+## Gene/protein
+- **Gene:** *IL2RA*
+- **Protein:** Interleukin-2 receptor alpha (IL-2Rα, CD25)
+- **UniProt:** P01589
+- **Structural reference:** PDB 7F9W (antibody-antigen complex; epitope features not annotated in deposition)
+
+## Biological function
+**Evidence (UniProt):** IL-2Rα is a 55-kDa type I transmembrane protein. Its extracellular domain (ECD) comprises three immunoglobulin-like domains (D1–D3). The D1–D2 region forms the high-affinity binding site for interleukin-2 (IL-2) and interleukin-15 (IL-15). IL-2Rα itself lacks a signaling cytoplasmic tail; it functions as a ligand-capture subunit that increases the affinity of the IL-2 receptor complex for IL-2 by ~100-fold (K_D ~10⁻⁹ M).
+
+## Signaling pathway
+**Evidence (UniProt):** Upon IL-2 binding, IL-2Rα associates with the constitutively expressed IL-2Rβ (CD122) and the common γ-chain (γc, CD132). This heterotrimeric complex activates the associated Janus kinases JAK1 (bound to IL-2Rβ) and JAK3 (bound to γc), leading to phosphorylation of STAT5 and downstream transcriptional programs driving T-cell proliferation, survival, and regulatory T-cell (Treg) function.
+
+## Expression
+**Evidence (UniProt/Literature):** CD25 is expressed at low levels on resting memory T cells and strongly upregulated upon T-cell activation. It is constitutively expressed at high levels on immunosuppressive FOXP3⁺ regulatory T cells (Tregs). Expression is also found on activated B cells, NK cells, and some myeloid subsets. Soluble CD25 (sCD25) is shed into circulation and serves as a biomarker of immune activation.
+
+## Therapeutic landscape
+**Evidence (Literature):**
+- **Approved blocking antibodies:** Basiliximab (chimeric IgG1) and daclizumab (humanized IgG1) are FDA-approved for prophylaxis of acute organ rejection in transplantation. Both compete with IL-2 for binding to CD25, blocking IL-2–mediated T-cell activation.
+- **Oncology/immunomodulation:** Anti-CD25 strategies are explored in oncology (e.g., combination with checkpoint inhibitors) to deplete intratumoral Tregs. This requires Fc-mediated effector function (ADCC/ADCP).
+- **Non-blocking modalities:** Investigational antibodies (e.g., RG6292, NKTR-255 combinations) aim to modulate Treg activity without fully blocking IL-2 binding, or to deliver IL-2 variants selectively to CD25-expressing cells.
+
+## Advantages
+**Interpretation:**
+- **Validated target:** Clinical proof-of-concept for both immunosuppression (transplant) and Treg depletion (oncology).
+- **Druggable epitope:** The D1–D2 ligand-binding surface is well-defined, extracellular, and accessible.
+- **Biomarker utility:** Surface CD25 and soluble sCD25 allow pharmacodynamic monitoring and patient stratification.
+- **Format flexibility:** Both blocking (antagonist) and non-blocking/depleting mechanisms are therapeutically viable, enabling indication-specific engineering.
+
+## Disadvantages
+**Interpretation:**
+- **On-target toxicity:** Systemic IL-2 blockade causes broad immunosuppression, increasing infection and malignancy risk (observed with daclizumab withdrawal).
+- **Treg depletion complexity:** Depleting Tregs in oncology risks systemic autoimmunity; requires careful Fc engineering and dosing.
+- **Glycosylation heterogeneity:** Two conserved N-glycosylation sites (Asn22, Asn78) in D1–D2 can mask epitopes and vary between patients/expression systems.
+- **Sequence conservation:** High conservation across mammals complicates surrogate model selection and may increase anti-drug antibody (ADA) risk due to "self-like" epitopes.
+- **Aggregation propensity:** Bivalent binding to a dimeric receptor can drive antibody self-association and aggregation.
+
+---
+
+# Epitope Selection
+
+## Recommended strategy
+**Interpretation:**
+1. **Primary goal:** Define the precise epitope of the 7F9W antibody/VHH and determine its functional class (blocking vs. non-blocking).
+2. **If epitope overlaps IL-2 binding site (D1–D2):** Pursue a **blocking antagonist** format for autoimmune/transplant indications. Use a **monovalent VHH–Fc fusion** with a **silent Fc (LALA/PGAG or N297A)** to avoid FcγR-mediated depletion and cytokine release, while extending half-life via FcRn engineering (e.g., YTE or LS mutations).
+3. **If epitope is adjacent/non-overlapping:** Evaluate a **non-blocking Treg-modulatory** approach (e.g., steric hindrance of IL-2Rβγc recruitment) or a **Treg-depleting** agonist for oncology. For depletion, use a **bivalent IgG1 with enhanced FcγRIIIa affinity (G236R/S267E or AFUTIL)**.
+4. **Universal developability steps:** Humanize VHH framework; screen for aggregation (SEC-MALS), glycosylation independence, and in silico T-cell epitope liability; confirm cross-reactivity with cynomolgus/mouse CD25 for preclinical models.
+
+## Structural rationale
+**Evidence:**
+- **UniProt/PDB:** IL-2Rα ECD (D1–D3) structure known; IL-2 binds at the D1–D2 interface (PDB 1IL2, 3SWR).
+- **PDB 7F9W:** Contains an anti-CD25 Fab/VHH complexed with the ECD, but the deposition does not annotate ligand overlap, surface accessibility, glycosylation occupancy, or conservation at the interface.
+- **Glycosylation:** Asn22 (D1) and Asn78 (D2) are N-glycosylated; the 7F9W structure lacks resolved glycan density, leaving epitope glycan-shielding status unknown.
+
+**Interpretation:**
+- The **D1–D2 "hotspot"** is the convergence point for IL-2/IL-15 binding and all clinically validated blocking antibodies (basiliximab, daclizumab). An epitope here confers direct antagonism.
+- **VHH suitability:** VHHs can penetrate recessed or glycan-shielded epitopes on the relatively flat D1–D2 surface. The absence of glycan density in 7F9W suggests the bound epitope may be glycan-free, simplifying VHH development.
+- **Epitope unknowns:** Without mapping, it is impossible to distinguish a blocking antagonist from a non-blocking binder that may still allow IL-2 binding but prevent receptor assembly or induce internalization. HDX-MS, mutagenesis scanning, or cryo-EM of the 7F9W complex (ideally with glycosylated antigen) is required.
+
+## Engineering considerations
+**Interpretation:**
+
+| Aspect | Recommendation | Rationale |
+|--------|----------------|-----------|
+| **Format** | **Monovalent VHH–Fc (silent)** as default; **Bivalent IgG1 (activating)** only for oncology Treg depletion. | Monovalent avoids receptor cross-linking, aggregation, and unwanted effector function. Silent Fc (LALA/PGAG/N297A) eliminates ADCC/CDC. Activating Fc (e.g., G236R/S267E, afucosylation) enables Treg depletion but requires rigorous cytokine-release screening. |
+| **Fc engineering** | - **Half-life extension:** YTE (M252Y/S254T/T256E) or LS (M428L/N434S) mutations for FcRn recycling.<br>- **Effector silence:** LALA (L234A/L235A) or PGAG for FcγR null; N297A for aglycosylated Fc. | Balances pharmacokinetics with safety. Half-life extension reduces dosing frequency; effector silence is mandatory for pure blockade indications. |
+| **Glycosylation handling** | Express antigen in GnTI⁻/HnATIII cells for structural studies to assess glycan occupancy at Asn22/Asn78. Design paratope to avoid glycan clash or target protein backbone. | Patient-derived CD25 glycosylation is heterogeneous; glycan-independent binding ensures consistent potency. |
+| **Developability** | - **Aggregation:** Screen VHH and VHH–Fc by SEC-MALS/DLS; introduce framework mutations (e.g., V37F/V44F) if needed.<br>- **Immunogenicity:** In silico T-cell epitope prediction (EpiMatrix, NetMHCIIpan) on CDR-H3 and framework; humanize to closest germline (e.g., VH3-23).<br>- **Cross-reactivity:** Confirm binding to cynomolgus/mouse CD25 orthologs via SPR/BLI. | Early de-risking of manufacturability, safety, and translational relevance. |
+| **Functional assays** | 1. **Competition ELISA/SPR:** IL-2 vs. antibody binding.<br>2. **Cell-based pSTAT5:** Blockade of IL-2 signaling in CD25⁺ cells (e.g., Kit225, primary Tregs).<br>3. **ADCC/ADCP:** Only if activating Fc is selected. | Definitive classification of mechanism (blocking vs. non-blocking) and effector profile. |
