@@ -1,4 +1,4 @@
-# Antibody Intelligence Agent [IPR]
+# Antibody Intelligence Agent [Prototype]
 
 A LangGraph-based research assistant for antibody discovery that transforms an antibody identifier into a structured target assessment, epitope analysis, and design rationale.
 
